@@ -1,0 +1,40 @@
+
+
+S1) Set up Laravel Project
+
+composer create-project laravel/laravel todo-app
+
+
+S2) Install Laravel Breeze for Authentication
+
+composer require laravel/breeze --dev
+php artisan breeze:install
+npm install && npm run dev
+php artisan migrate
+
+
+S3) Create the Task Model and Migration
+
+php artisan make:model Task -m
+
+
+Migration File Example (database/migrations/...create_tasks_table.php):
+
+Schema::create('tasks', function (Blueprint $table) {
+    $table->id();
+    $table->string('title');
+    $table->text('description')->nullable();
+    $table->boolean('is_completed')->default(false);
+    $table->foreignId('user_id')->constrained()->onDelete('cascade');
+    $table->timestamps();
+});
+
+
+Run Migrations:
+
+php artisan migrate
+
+
+S4) Create Task Controller
+
+php artisan make:controller TaskController
